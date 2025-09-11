@@ -1,0 +1,134 @@
+:root{
+  --bg: #0f1220;
+  --panel: #15182a;
+  --muted: #9aa3b2;
+  --text: #e7eaf1;
+  --ring: #6ea8fe;
+  --good: #2ecc71;
+  --bad: #ff6b6b;
+  --accent: #7c5cff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font:500 16px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial;
+  color:var(--text);
+  background:
+    radial-gradient(1000px 600px at -10% -10%, #1b2040 10%, transparent 60%),
+    radial-gradient(900px 600px at 110% 0%, #1a1f3a 10%, transparent 60%),
+    linear-gradient(180deg, #0e1020, #0b0e19 60%, #0a0d18);
+}
+
+.container{
+  max-width:920px;
+  margin:48px auto;
+  padding:0 20px 48px;
+}
+
+header{margin-bottom:20px}
+header h1{
+  margin:0 0 6px;
+  font-size:28px;
+  letter-spacing:0.3px;
+  background:linear-gradient(90deg,#c7cffb 0%,#9fd6ff 40%,#d7b7ff 90%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.subtitle{margin:0;color:var(--muted);font-size:14px}
+
+.balance-card{
+  display:grid;grid-template-columns:1fr auto;gap:20px;
+  align-items:end;
+  padding:18px 16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.0));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  box-shadow:0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+  margin-bottom:20px;
+}
+.balance-card h2{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:600}
+.balance-amount{font-size:32px;font-weight:700;letter-spacing:.3px}
+.summary-mini{display:flex;gap:16px;color:var(--muted);font-size:14px}
+.summary-mini span{color:var(--text);font-weight:600}
+
+.form-section,.filters,.history-section,.monthly-summary{
+  margin-top:20px;
+  padding:16px;
+  background:var(--panel);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.32);
+}
+
+.form-section h3,.filters h3,.history-section h3{margin:0 0 12px;font-size:16px;color:#c3c9d8}
+.monthly-summary h4{margin:0 0 10px;font-size:15px;color:#cbd3e7}
+
+form{display:grid;gap:12px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+
+input,select,button{
+  appearance:none;
+  border:1px solid rgba(255,255,255,.12);
+  background:#0f1326;
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:10px;
+  outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease, transform .06s ease;
+}
+input::placeholder{color:#7f88a1}
+input:focus,select:focus{
+  border-color:var(--ring);
+  box-shadow:0 0 0 3px rgba(110,168,254,.25);
+}
+
+button{
+  background:linear-gradient(180deg,#22284b,#1a2144);
+  border-color:rgba(255,255,255,.14);
+  font-weight:600;
+  cursor:pointer;
+}
+button:hover{transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+#addBtn{background:linear-gradient(180deg,#5f7dff,#6a5cff)}
+.danger{background:linear-gradient(180deg,#ff8181,#ff6b6b)}
+
+.warning{margin:0;color:#ffb86b}
+
+.filters .row,.form-section .row{align-items:center}
+#exportCSV{background:linear-gradient(180deg,#2f8fff,#2b7bff)}
+
+.transaction-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.transaction-list li{
+  display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;
+  padding:10px 12px;
+  background:#0f142a;
+  border:1px solid rgba(255,255,255,.06);
+  border-left:4px solid transparent;
+  border-radius:10px;
+}
+.transaction-list li.income{border-left-color:var(--good)}
+.transaction-list li.expense{border-left-color:var(--bad)}
+.transaction-list li.savings{border-left-color:#ffa94d}
+.transaction-list .amount{font-weight:700}
+.transaction-list .meta{color:var(--muted);font-size:13px}
+
+.monthly-summary{background:transparent;border-style:dashed}
+
+@media (max-width:720px){
+  .balance-amount{font-size:26px}
+  .balance-card{grid-template-columns:1fr}
+}
+
+#undoToast{
+  position:fixed;left:50%;bottom:20px;transform:translateX(-50%);
+  background:#111633;border:1px solid rgba(255,255,255,.12);
+  color:var(--text);padding:10px 12px;border-radius:10px;
+  display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);
+  z-index:1000;
+}
+#undoToast[hidden]{display:none !important}
+#undoToast button{background:linear-gradient(180deg,#2f8fff,#2b7bff);border:1px solid rgba(255,255,255,.14)}
